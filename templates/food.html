@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head><title>Food</title></head>
+<body>
+<h2>Food Options</h2>
+
+<table border="1">
+<tr>
+    <th>ID</th><th>Destination</th><th>Type</th><th>Cost</th>
+</tr>
+{% for f in food %}
+<tr>
+    <td>{{ f.food_id }}</td>
+    <td>{{ f.destination_id }}</td>
+    <td>{{ f.food_type }}</td>
+    <td>{{ f.food_cost }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<br>
+<a href="/food/new">➕ Add New Food</a><br><br>
+<a href="/">🏠 Home</a>
+</body>
+</html>
+

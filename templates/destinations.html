@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Destinations</title>
+</head>
+<body>
+    <h2>Destinations</h2>
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Country</th>
+            <th>City</th>
+            <th>Climate</th>
+        </tr>
+        {% for d in destinations %}
+        <tr>
+            <td>{{ d.destination_id }}</td>
+            <td>{{ d.country }}</td>
+            <td>{{ d.city }}</td>
+            <td>{{ d.climate }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+    <a href="/destinations/new">➕ Add New Destination</a><br><br>
+    <a href="/">🏠 Home</a>
+</body>
+</html>
+

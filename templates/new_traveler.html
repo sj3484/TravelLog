@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Traveler</title>
+</head>
+<body>
+    <h2>Add New Traveler</h2>
+    <form action="/travelers/add" method="post">
+        Traveler ID: <input type="text" name="traveler_id" required><br><br>
+        First Name: <input type="text" name="first_name" required><br><br>
+        Last Name: <input type="text" name="last_name" required><br><br>
+        Age: <input type="number" name="age" required><br><br>
+        Gender: <input type="text" name="gender" required><br><br>
+        Nationality: <input type="text" name="nationality" required><br><br>
+        <button type="submit">Add Traveler</button>
+    </form>
+
+    <br>
+    <a href="/travelers">Back to Travelers</a><br>
+    <a href="/">Home</a>
+</body>
+</html>
+

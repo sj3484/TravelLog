@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head><title>Transportations</title></head>
+<body>
+<h2>Transportations</h2>
+
+<table border="1">
+  <tr>
+    <th>Transportation ID</th>
+    <th>Trip ID</th>
+    <th>Type</th>
+    <th>Cost</th>
+  </tr>
+  {% for t in transportations %}
+  <tr>
+    <td>{{ t.transportation_id }}</td>
+    <td>{{ t.trip_id }}</td>
+    <td>{{ t.transportation_type }}</td>
+    <td>{{ t.transportation_cost }}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+<br>
+<a href="/transportations/new">➕ Add Transportation</a><br><br>
+<a href="/">🏠 Home</a>
+</body>
+</html>
+

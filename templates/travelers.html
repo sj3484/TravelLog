@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Travelers</title>
+</head>
+<body>
+    <h2>Travelers</h2>
+    <table border="1">
+        <tr>
+            <th>ID</th><th>First Name</th><th>Last Name</th>
+            <th>Age</th><th>Gender</th><th>Nationality</th>
+        </tr>
+        {% for t in travelers %}
+        <tr>
+            <td>{{ t.traveler_id }}</td>
+            <td>{{ t.first_name }}</td>
+            <td>{{ t.last_name }}</td>
+            <td>{{ t.age }}</td>
+            <td>{{ t.gender }}</td>
+            <td>{{ t.nationality }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+    <a href="/travelers/new">➕ Add New Traveler</a><br><br>
+    <a href="/">🏠 Home</a>
+</body>
+</html>
+

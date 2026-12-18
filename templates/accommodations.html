@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head><title>Accommodations</title></head>
+<body>
+<h2>Accommodations</h2>
+
+<table border="1">
+  <tr>
+    <th>Accommodation ID</th>
+    <th>Trip ID</th>
+    <th>Type</th>
+    <th>Cost</th>
+  </tr>
+  {% for a in accommodations %}
+  <tr>
+    <td>{{ a.accommodation_id }}</td>
+    <td>{{ a.trip_id }}</td>
+    <td>{{ a.accommodation_type }}</td>
+    <td>{{ a.accommodation_cost }}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+<br>
+<a href="/accommodations/new">➕ Add Accommodation</a><br><br>
+<a href="/">🏠 Home</a>
+</body>
+</html>
+

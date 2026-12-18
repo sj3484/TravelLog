@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head><title>Add Trip</title></head>
+<body>
+<h2>Add New Trip</h2>
+
+<form method="post" action="/trips/new">
+  <label>Traveler:</label>
+  <select name="traveler_id" required>
+    {% for t in travelers %}
+      <option value="{{ t.traveler_id }}">
+        {{ t.first_name }} {{ t.last_name }} ({{ t.traveler_id }})
+      </option>
+    {% endfor %}
+  </select>
+  &nbsp; <a href="/travelers/new" target="_blank">➕ Add traveler</a>
+  <br><br>
+
+  <label>Destination:</label>
+  <select name="destination_id" required>
+    {% for d in destinations %}
+      <option value="{{ d.destination_id }}">
+        {{ d.city }}, {{ d.country }} ({{ d.destination_id }})
+      </option>
+    {% endfor %}
+  </select>
+  &nbsp; <a href="/destinations/new" target="_blank">➕ Add destination</a>
+  <br><br>
+
+  Start Date: <input type="date" name="start_date" required><br><br>
+  End Date:   <input type="date" name="end_date" required><br><br>
+
+  <button type="submit">Submit</button>
+</form>
+
+<br>
+<a href="/trips">⬅ Back</a> | <a href="/">🏠 Home</a>
+</body>
+</html>
+

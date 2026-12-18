@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head><title>Add Food</title></head>
+<body>
+<h2>Add New Food</h2>
+
+<form action="/food/add" method="POST">
+
+Food ID:<br>
+<input type="text" name="food_id" required><br><br>
+
+Destination:<br>
+<select name="destination_id">
+{% for d in destinations %}
+<option value="{{ d.destination_id }}">{{ d.destination_id }} - {{ d.city }} ({{ d.country }})</option>
+{% endfor %}
+</select><br><br>
+
+Food Type:<br>
+<input type="text" name="food_type" required><br><br>
+
+Food Cost:<br>
+<input type="number" name="food_cost" step="0.01" required><br><br>
+
+<input type="submit" value="Submit">
+</form>
+
+<br>
+<a href="/food">⬅ Back</a><br>
+<a href="/">🏠 Home</a>
+</body>
+</html>
+

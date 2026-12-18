@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head><title>Search Trips</title></head>
+<body>
+<h2>🔍 Search & Browse Trips</h2>
+
+<form method="POST">
+    Destination: <input type="text" name="destination"><br><br>
+    Gender:
+    <select name="gender">
+        <option value="">Any</option>
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+    </select><br><br>
+
+    Nationality: <input type="text" name="nationality"><br><br>
+
+    Age Range: 
+    <input type="number" name="min_age" placeholder="min" style="width:80px;"> -
+    <input type="number" name="max_age" placeholder="max" style="width:80px;"><br><br>
+
+    Start Date ≥ <input type="date" name="start_date"><br><br>
+    End Date ≤ <input type="date" name="end_date"><br><br>
+
+    <button type="submit">Search</button>
+</form>
+
+<hr>
+
+<h3>Results:</h3>
+
+<table border="1">
+<tr>
+    <th>Trip ID</th>
+    <th>Traveler</th>
+    <th>Destination</th>
+    <th>Start</th>
+    <th>End</th>
+    <th>Duration</th>
+</tr>
+
+{% for t in trips %}
+<tr>
+    <td>{{ t.trip_id }}</td>
+    <td>{{ t.first_name }} {{ t.last_name }}</td>
+    <td>{{ t.city }}, {{ t.country }}</td>
+    <td>{{ t.start_date }}</td>
+    <td>{{ t.end_date }}</td>
+    <td>{{ t.duration }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<br>
+
+{% if prev_page %}
+    <a href="/search_trips?page={{ prev_page }}">⬅ Prev</a>
+{% endif %}
+
+{% if next_page %}
+    <a href="/search_trips?page={{ next_page }}">Next ➡</a>
+{% endif %}
+
+<br><br>
+<a href="/">🏠 Home</a>
+</body>
+</html>
+

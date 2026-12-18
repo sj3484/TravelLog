@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Trips</title>
+</head>
+<body>
+<h2>Trips</h2>
+
+<table border="1">
+<tr>
+    <th>Trip ID</th>
+    <th>Traveler</th>
+    <th>Destination</th>
+    <th>Start Date</th>
+    <th>End Date</th>
+    <th>Duration</th>
+</tr>
+
+{% for t in trips %}
+<tr>
+    <td>{{ t.trip_id }}</td>
+    <td>{{ t.traveler_id }}</td>
+    <td>{{ t.destination_id }}</td>
+    <td>{{ t.start_date }}</td>
+    <td>{{ t.end_date }}</td>
+    <td>{{ t.duration }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<br>
+<a href="/trips/new">➕ Add New Trip</a><br><br>
+<a href="/">🏠 Home</a>
+</body>
+</html>
+

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head><title>Total Cost Results</title></head>
+<body>
+
+<h2>Total Cost Summary Results</h2>
+
+<table border="1">
+<tr>
+    <th>Traveler ID</th>
+    <th>Total Cost ($)</th>
+</tr>
+
+{% for row in results %}
+<tr>
+    <td>{{ row.traveler_id }}</td>
+    <td>{{ "%.2f"|format(row.total_cost) }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<br>
+<a href="/cost">⬅ Back</a>
+<a href="/">🏠 Home</a>
+
+</body>
+</html>
+

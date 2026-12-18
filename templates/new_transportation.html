@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head><title>Add Transportation</title></head>
+<body>
+<h2>Add New Transportation</h2>
+
+<form method="post" action="/transportations/new">
+  Transportation ID:
+  <input type="text" name="transportation_id" maxlength="10" required
+         placeholder="TP001"><br><br>
+
+  Trip:
+  <select name="trip_id" required>
+    {% for t in trips %}
+      <option value="{{ t.trip_id }}">
+        Trip {{ t.trip_id }} — {{ t.traveler }} → {{ t.destination }}
+      </option>
+    {% endfor %}
+  </select><br><br>
+
+  Type:
+  <input type="text" name="transportation_type" maxlength="50" required
+         placeholder="flight / train / bus / taxi"><br><br>
+
+  Cost:
+  <input type="number" name="transportation_cost" min="0" step="0.01" required><br><br>
+
+  <button type="submit">Add</button>
+</form>
+
+<br>
+<a href="/transportations">⬅ Back</a> | <a href="/">🏠 Home</a>
+</body>
+</html>
+
